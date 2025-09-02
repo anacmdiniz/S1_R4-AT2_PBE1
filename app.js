@@ -3,43 +3,41 @@ const app = express();
 const PORT = 8081;
 const fs = require("fs");
 
-app.get("/livros", (req, res) => {
+app.get("/produtos/:pagina", (req, res) => {
 
     try {
-        const {tituloLivro, autorLivro, anoLivro} = req.query;
+        const { pagina } = req.params;
 
         //ler o arquivo json
-        const data = fs.readFileSync('./livros.json', 'utf-8');
+        const data = fs.readFileSync('./produtos.json', 'utf-8');
 
         //conversão de json em objeto js
 
-        let livros = JSON.parse(data);
+        let produtos = JSON.parse(data);
 
-        if (tituloLivro) {
+        if (pagina == 1) {
 
-            livros = livros.filter(livro => livro.titulo.toLowerCase().includes(tituloLivro.toLowerCase()));
+            produtos = produtos.slice(0, 10); //O índice de base 0 do qual a seleção começa. Se for um número positivo, a contagem começa do início do array.
 
-        } //para filtrar os livros com um determinado titulo (ignorando maiúsculas/minúsculas).  
+        }
+        if (pagina == 2) {
 
-        
-        if (autorLivro) {
+            produtos = produtos.slice(10, 20);
 
-            livros = livros.filter(livro => livro.autor.toLowerCase().includes(autorLivro.toLowerCase()));
+        }
+        if (pagina == 3) {
 
-        } //para filtrar os livros de um determinado autor (ignorando maiúsculas/minúsculas).
-    
-        if (anoLivro) {
+            produtos = produtos.slice(20, 30);
 
-            livros = livros.filter(livro => livro.ano>=anoLivro);
+        }
 
-        } // para filtrar os livros a partir de um determinado ano.
-    
-        //filter:filtra os dados que não correspondem a condição.
-        
+        if (pagina >= 4) {
 
+            res.status(404).send("Página não encontrada");
+        } //se a página informada não existir, retorna status 404
 
-        res.status(200).json(livros);
-        //status 200 com os eventos daquela data.
+        res.status(200).json(produtos);
+        //status 200 com os produtos
 
     } catch (error) {
         console.error("Erro ao ler o arquivo JSON", error);
