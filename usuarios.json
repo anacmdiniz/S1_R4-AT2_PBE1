@@ -1,27 +1,27 @@
 [
     {
         "id": 1,
-        "nome:": "Maycon Espricio da Silva",
+        "nome": "Maycon Espricio da Silva",
         "email": "maycon.silva@gmail.com"
     },
     {
          "id": 2,
-        "nome:": "Izaias Maia Vieira",
+        "nome": "Izaias Maia Vieira",
         "email": "izaias.vieria@gmail.com"
     },
     {
          "id": 3,
-        "nome:": "Sabrina Fernandes Dragoneti",
+        "nome": "Sabrina Fernandes Dragoneti",
         "email": "sabrina.dragoneti@gmail.com"
     },
     {
          "id": 4,
-        "nome:": "Talita Mota de Barros Diniz",
+        "nome": "Talita Mota de Barros Diniz",
         "email": "talita.diniz@gmail.com"
     },
     {
          "id": 5,
-        "nome:": "Fabiano Jordino Diniz",
+        "nome": "Fabiano Jordino Diniz",
         "email": "fabiano.diniz@gmail.com"
     }
 ]

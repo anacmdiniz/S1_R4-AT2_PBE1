@@ -6,6 +6,7 @@ const fs = require("fs");
 app.get("/usuarios", (req, res) => {
 
     try {
+        const {nomeUsuario} = req.query;
 
         //ler o arquivo json
         const data = fs.readFileSync('./usuarios.json', 'utf-8');
@@ -13,6 +14,16 @@ app.get("/usuarios", (req, res) => {
         //conversão de json em objeto js
 
         let usuarios = JSON.parse(data);
+
+        if (nomeUsuario) {
+
+            usuarios = usuarios.filter(usuario => usuario.nome.toLowerCase().includes(nomeUsuario.toLowerCase()));
+
+        } //filtra os usuarios pelo nome fornecido via query
+
+        //filter:filtra os dados que não correspondem a condição.
+        //toLowerCase: torna todas as fontes minusculas
+        //include:verifica se o texto pesquisado aparece o nome do usuario
 
 
         res.status(200).json(usuarios);
