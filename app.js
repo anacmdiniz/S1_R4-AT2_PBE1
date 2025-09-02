@@ -3,29 +3,42 @@ const app = express();
 const PORT = 8081;
 const fs = require("fs");
 
-app.get("/eventos", (req, res) => {
+app.get("/livros", (req, res) => {
 
     try {
-        const {dataEvento} = req.query;
+        const {tituloLivro, autorLivro, anoLivro} = req.query;
 
         //ler o arquivo json
-        const data = fs.readFileSync('./eventos.json', 'utf-8');
+        const data = fs.readFileSync('./livros.json', 'utf-8');
 
         //conversão de json em objeto js
 
-        let eventos = JSON.parse(data);
+        let livros = JSON.parse(data);
 
-        if (dataEvento) {
+        if (tituloLivro) {
 
-            eventos = eventos.filter(evento => evento.data <= dataEvento);
+            livros = livros.filter(livro => livro.titulo.toLowerCase().includes(tituloLivro.toLowerCase()));
 
-        } //filtra as datas pelos dados fornecidos via query
+        } //para filtrar os livros com um determinado titulo (ignorando maiúsculas/minúsculas).  
 
+        
+        if (autorLivro) {
+
+            livros = livros.filter(livro => livro.autor.toLowerCase().includes(autorLivro.toLowerCase()));
+
+        } //para filtrar os livros de um determinado autor (ignorando maiúsculas/minúsculas).
+    
+        if (anoLivro) {
+
+            livros = livros.filter(livro => livro.ano>=anoLivro);
+
+        } // para filtrar os livros a partir de um determinado ano.
+    
         //filter:filtra os dados que não correspondem a condição.
         
 
 
-        res.status(200).json(eventos);
+        res.status(200).json(livros);
         //status 200 com os eventos daquela data.
 
     } catch (error) {
